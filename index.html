@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kitob qo'shish</title>
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+  <body>
+    <div class="card">
+      <form id="bookForm" class="book-form">
+        <label class="section-title" for="bookId">So'rov URL</label>
+        <div class="url-group">
+          <span class="url-prefix">/api/books/</span>
+          <input
+            type="text"
+            id="bookId"
+            name="id"
+            placeholder="POST uchun ID kerak emas (avtomatik beriladi)"
+            disabled
+          />
+        </div>
+
+        <p class="section-title">Request Body (JSON formatida)</p>
+        <div class="body-box">
+          <div class="field">
+            <label for="name">Kitob nomi (name):</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Masalan: Yulduzli tunlar"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="author">Muallif (author/after):</label>
+            <input
+              type="text"
+              id="author"
+              name="author"
+              placeholder="Masalan: Pirimqul Qodirov"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="description">Tavsif (description):</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="2"
+              placeholder="Kitob haqida qisqacha tavsif..."
+            ></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          So'rovni Yuborish (Send Request)
+        </button>
+      </form>
+    </div>
+
+    <section class="books">
+      <div class="books-header">
+        <div>
+          <h2>📚 Kitoblar ro'yxati</h2>
+          <p>Hozirda <code>books.json</code> faylidagi ma'lumotlar:</p>
+        </div>
+        <span class="book-count" id="bookCount">3 ta kitob</span>
+      </div>
+
+      <!-- Namuna kartalar. JS yozganda shu div ichini to'ldirasiz -->
+      <div class="book-list" id="bookList">
+        <article class="book-card" data-id="1">
+          <div class="book-meta">
+            <span class="book-id">ID: 1</span>
+            <span class="book-author">Abdulla Qodiriy</span>
+          </div>
+          <h3 class="book-name">O'tkan kunlar</h3>
+          <p class="book-desc">
+            O'zbek adabiyotidagi birinchi roman. Otabek va Kumushbibi muhabbati
+            haqida hikoya qiladi.
+          </p>
+          <div class="book-actions">
+            <button type="button" class="edit-btn">✏️ O'zgartirish</button>
+            <button type="button" class="delete-btn" aria-label="O'chirish">
+              🗑️
+            </button>
+          </div>
+        </article>
+
+        <article class="book-card" data-id="2">
+          <div class="book-meta">
+            <span class="book-id">ID: 2</span>
+            <span class="book-author">Paulo Koelo</span>
+          </div>
+          <h3 class="book-name">Alkimyogar</h3>
+          <p class="book-desc">
+            O'z orzusi ortidan piramidalar tomon safarga chiqqan cho'pon yigit
+            Santyago haqidagi falsafiy asar.
+          </p>
+          <div class="book-actions">
+            <button type="button" class="edit-btn">✏️ O'zgartirish</button>
+            <button type="button" class="delete-btn" aria-label="O'chirish">
+              🗑️
+            </button>
+          </div>
+        </article>
+
+        <article class="book-card" data-id="3">
+          <div class="book-meta">
+            <span class="book-id">ID: 3</span>
+            <span class="book-author">Jeyms Klir</span>
+          </div>
+          <h3 class="book-name">Atom odatlari</h3>
+          <p class="book-desc">
+            Kichik o'zgarishlar orqali katta natijalarga erishish va yaxshi
+            odatlarni shakllantirish bo'yicha qo'llanma.
+          </p>
+          <div class="book-actions">
+            <button type="button" class="edit-btn">✏️ O'zgartirish</button>
+            <button type="button" class="delete-btn" aria-label="O'chirish">
+              🗑️
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
